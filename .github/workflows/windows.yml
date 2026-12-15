@@ -1,0 +1,16 @@
+name: Build Windows EXE
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow winocr pyinstaller
+      - run: pyinstaller --noconfirm --onedir --windowed --collect-all winocr --add-data "windows/data.json;." --add-data "windows/maps;maps" --name PokeMMO-Helper windows/helper.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PokeMMO-Windows
+          path: dist/PokeMMO-Helper/
